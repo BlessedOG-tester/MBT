@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBT — Коммерческое предложение · SMM-запуск</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E16; --bg2:#0E1420; --surface:#141C2A; --surface2:#1A2433;
+  --line:#26313F; --line2:#324052;
+  --text:#EAEFF7; --muted:#8A97A8; --faint:#5E6B7D;
+  --red:#FF3D3D; --red-deep:#C8102E;
+  --cyan:#37D7E2; --cyan-deep:#1AA6B0;
+  --amber:#FFB020;
+  --display:'Rajdhani',sans-serif; --body:'Inter',sans-serif; --mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 78% -5%,rgba(55,215,226,.10),transparent 60%),radial-gradient(800px 500px at 3% 6%,rgba(255,61,61,.07),transparent 55%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 20%,black,transparent 75%);mask-image:radial-gradient(circle at 50% 20%,black,transparent 75%);opacity:.13}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:84px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,22,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;letter-spacing:.06em;font-size:21px;flex-shrink:0}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.brand small{color:var(--muted);font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.toggle{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:4px}
+.toggle button{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--muted);background:none;border:none;cursor:pointer;padding:7px 16px;border-radius:7px;transition:all .2s}
+.toggle button.on{background:var(--cyan);color:#06121a}
+@media(max-width:620px){.brand small{display:none}.toggle button{padding:7px 11px;font-size:13px}}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--cyan)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.01em;max-width:18ch}
+.hero h1 .hi{color:var(--cyan)}
+.hero p.lead{margin-top:20px;color:var(--muted);font-size:17px;max-width:60ch}
+.chips{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--text);background:var(--surface);border:1px solid var(--line2);padding:7px 12px;border-radius:6px}
+.chip b{color:var(--cyan)}
+
+/* shared context band */
+.band{padding:30px 0;border-top:1px solid var(--line)}
+.band h3{font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.comp{grid-template-columns:1fr}}
+.cbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.cbox.main{border-left:3px solid var(--red)}
+.cbox.solo{border-left:3px solid var(--amber)}
+.cbox h4{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+.cbox p{font-size:13.5px;color:var(--muted)}
+.cbox .tagx{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;margin-left:auto}
+.cbox.main .tagx{background:rgba(255,61,61,.13);color:var(--red)}
+.cbox.solo .tagx{background:rgba(255,176,32,.13);color:var(--amber)}
+.borrow{margin-top:14px;background:linear-gradient(90deg,rgba(55,215,226,.06),transparent);border:1px solid var(--cyan-deep);border-radius:12px;padding:16px 20px;font-size:14.5px}
+.borrow b{color:var(--cyan)}
+
+/* sections */
+.sec{padding:54px 0;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:32px;max-width:64ch}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.14em}
+.sec h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.5vw,36px);line-height:1.06;margin-top:8px}
+.sec h2 .hi{color:var(--cyan)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:16px}
+
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rev.in{opacity:1;transform:none}
+.no-motion .rev{opacity:1;transform:none;transition:none}
+
+/* variant cards */
+.variants{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:780px){.variants{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;position:relative}
+.vcard.b{border-color:var(--cyan);background:linear-gradient(180deg,rgba(55,215,226,.06),var(--surface));box-shadow:0 24px 60px -30px rgba(55,215,226,.4)}
+.vcard .badge{position:absolute;top:-12px;left:24px;background:var(--cyan);color:#06121a;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:20px}
+.vcard .vlabel{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.vcard .vname{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:.02em;margin-top:4px}
+.vcard.a .vname{color:var(--text)}.vcard.b .vname{color:var(--cyan)}
+.vcard .price{font-family:var(--display);font-size:32px;font-weight:700;margin-top:8px}
+.vcard .price span{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
+.vcard .feats{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.vcard .feats li{font-size:14px;padding-left:23px;position:relative;line-height:1.4}
+.vcard .feats li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:7px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
+.vcard .feats li b{color:var(--cyan);font-family:var(--mono)}
+.vcard .feats li.star{padding-left:23px}
+.vcard .feats li.star::before{content:"★";border:none;transform:none;top:0;color:var(--amber);font-size:13px}
+.adbudget{margin-top:18px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line2);border-radius:9px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.adbudget b{color:var(--text)}
+
+/* scenarios */
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+@media(max-width:680px){.scen{grid-template-columns:1fr}}
+.sbox{border-radius:14px;padding:22px;border:1px solid var(--line)}
+.sbox.a{background:var(--surface)}
+.sbox.b{background:linear-gradient(180deg,rgba(55,215,226,.05),var(--surface));border-color:var(--cyan-deep)}
+.sbox .stop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sbox .stag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:5px}
+.sbox.a .stag{background:rgba(138,151,168,.15);color:var(--muted)}
+.sbox.b .stag{background:rgba(55,215,226,.13);color:var(--cyan)}
+.sbox h4{font-family:var(--display);font-size:19px;font-weight:600}
+.sbox p{font-size:14px;color:var(--muted);margin-bottom:6px}
+.sbox .verdict{margin-top:12px;font-size:13.5px;padding-top:12px;border-top:1px solid var(--line)}
+.sbox.a .verdict{color:var(--muted)}.sbox.b .verdict{color:var(--text)}
+.sbox .verdict b{font-family:var(--display);letter-spacing:.02em}
+.sbox.a .verdict b{color:var(--muted)}.sbox.b .verdict b{color:var(--cyan)}
+
+/* chart */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.chart .ct{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
+.metric{margin-bottom:20px}
+.metric:last-child{margin-bottom:0}
+.metric .mlabel{font-size:13px;color:var(--text);margin-bottom:9px;font-weight:500}
+.grp{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.grp .who{font-family:var(--mono);font-size:11px;width:54px;flex-shrink:0;color:var(--muted)}
+.gtrack{flex:1;height:26px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gfill{height:100%;width:0;border-radius:5px 0 0 5px;transition:width 1.1s cubic-bezier(.2,.8,.25,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-family:var(--mono);font-size:11.5px;font-weight:700;white-space:nowrap}
+.gfill.fa{background:linear-gradient(90deg,#33414f,#5b7186);color:#dfe7ef}
+.gfill.fb{background:linear-gradient(90deg,var(--cyan-deep),var(--cyan));color:#06121a}
+.chart .note{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:14px}
+
+/* media page */
+.media{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+@media(max-width:680px){.media{grid-template-columns:1fr}}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;border-top:2px solid var(--cyan)}
+.mcard .ic{width:38px;height:38px;border-radius:10px;background:rgba(55,215,226,.1);border:1px solid var(--cyan-deep);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.mcard .ic svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.7}
+.mcard h4{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:8px}
+.mcard p{font-size:14px;color:var(--muted)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--cyan)}
+.flow span{background:var(--bg2);border:1px solid var(--cyan-deep);padding:5px 10px;border-radius:6px}
+.flow .ar{color:var(--faint);border:none;background:none;padding:0}
+
+/* idea cards */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .2s,transform .2s}
+.idea:hover{border-color:var(--cyan-deep);transform:translateY(-3px)}
+.idea .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:9px}
+.idea h4{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:6px}
+.idea p{font-size:13.5px;color:var(--muted)}
+
+/* milestones */
+.miles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.miles{grid-template-columns:1fr}}
+.mile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.mile::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.mile .mw{font-family:var(--display);font-size:18px;font-weight:700;color:var(--cyan)}
+.mile ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.mile li{font-size:13px;color:var(--muted);padding-left:16px;position:relative}
+.mile li::before{content:"›";position:absolute;left:0;color:var(--cyan);font-weight:700}
+
+.pricerow{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
+.pricetag{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pricetag.hi{border-color:var(--cyan)}
+.pricetag .pl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.pricetag .pv{font-family:var(--display);font-size:26px;font-weight:700;margin-top:4px}
+.pricetag.hi .pv{color:var(--cyan)}
+.pricetag .ps{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+.btab{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.brow{display:flex;justify-content:space-between;padding:11px 16px;font-size:14px;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:none}
+.brow.bhead{background:var(--bg2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.brow.hi{background:rgba(55,215,226,.08);color:var(--cyan);font-weight:600}
+.brow span:last-child{font-family:var(--mono);font-weight:700}
+
+.calc{margin-top:20px;background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--line2);border-radius:16px;padding:24px}
+.calc-head{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:16px;letter-spacing:.01em}
+.calc-obj{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.obj{font-family:var(--display);font-weight:600;font-size:13.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;transition:all .2s}
+.obj:hover{border-color:var(--line2)}
+.obj.on{background:var(--cyan);color:#06121a;border-color:var(--cyan)}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.calc-row span:first-child{font-size:13px;color:var(--muted)}
+.calc-val{font-family:var(--display);font-size:22px;font-weight:700;color:var(--cyan)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan) 25%,var(--line2) 25%);outline:none;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--text);border:3px solid var(--cyan);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--text);border:3px solid var(--cyan);cursor:pointer}
+.calc-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:2px}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:560px){.calc-out{grid-template-columns:1fr}}
+.calc-result{background:var(--bg2);border:1px solid var(--cyan-deep);border-radius:12px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.cr-num{font-family:var(--display);font-size:38px;font-weight:700;color:var(--cyan);line-height:1}
+.cr-lbl{font-size:14px;color:var(--text);margin-top:6px}
+.cr-range{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px}
+.calc-breakdown{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 16px;display:flex;flex-direction:column;justify-content:center}
+.cb-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.cb-row:last-child{border-bottom:none}
+.cb-row span:first-child{color:var(--muted)}
+.cb-row span:last-child{font-family:var(--mono);font-weight:700}
+.cb-row.total span{color:var(--cyan);font-size:15px}
+.calc-note{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:14px}
+
+.view{display:none}
+.view.on{display:block}
+
+/* next steps */
+.cta{margin-top:8px;text-align:center;padding:46px 0}
+.cta h2{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);font-weight:700}
+.cta p{color:var(--muted);margin-top:12px}
+.cta .btn{display:inline-block;margin-top:22px;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.03em;color:#06121a;background:var(--cyan);padding:13px 30px;border-radius:9px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cta .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--cyan-deep)}
+
+.foot{border-top:1px solid var(--line);padding:30px 0 50px;text-align:center}
+.foot p{color:var(--faint);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
+::selection{background:var(--cyan);color:var(--bg)}
+
+/* ---- print → clean light PDF ---- */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#111;font-size:11.5pt}
+  body::before,body::after{display:none}
+  .nav{display:none}.cta .btn{display:none}.calc{display:none}
+  .view{display:block!important}
+  .sec,.band{border-top:1px solid #ccc;page-break-inside:avoid}
+  .vcard,.sbox,.chart,.mcard,.idea,.mile,.cbox,.pricetag{border:1px solid #bbb!important;background:#fff!important;box-shadow:none!important;color:#111}
+  .hero h1 .hi,.sec h2 .hi,.vcard.b .vname,.sbox.b .verdict b,.mile .mw,.pricetag.hi .pv{color:#0a6c74!important}
+  .gfill.fb{background:#0a6c74!important;color:#fff!important}
+  .gfill.fa{background:#888!important;color:#fff!important}
+  .eyebrow,.sec-num,.chip b,.idea .k,.cbox .tagx{color:#0a6c74!important}
+  p,.sbox p,.cbox p,.idea p,.mcard p,.vcard .feats li,.mile li{color:#222!important}
+  .vcard .feats li b{color:#0a6c74!important}
+  .view-title{display:block!important;font-family:var(--display);font-size:20pt;font-weight:700;margin:18px 0 4px;color:#0a6c74}
+}
+.view-title{display:none}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>MBT <small>· КП</small></div>
+    <div class="toggle">
+      <button id="t1" class="on" onclick="showView('1m')">План на 1 месяц</button>
+      <button id="t3" onclick="showView('3m')">План на 3 месяца</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Коммерческое предложение · MBT.TJ · SMM-запуск</div>
+    <h1>Запуск за месяц. <span class="hi">Масштаб</span> за три.</h1>
+    <p class="lead">Два варианта сотрудничества с реалистичными сценариями результата. «Старт» — аккуратный вход на органике. «Рост» — медийная страница, таргет и коллаборация с банками-партнёрами. У дешёвого варианта потолок ниже — это видно в цифрах ниже.</p>
+    <div class="chips">
+      <div class="chip">Лизинг <b>Алиф · ДСити</b></div>
+      <div class="chip">Новые и <b>электро</b></div>
+      <div class="chip">Утилиты для авто</div>
+      <div class="chip">Медийная страница</div>
+    </div>
+  </div>
+</header>
+
+<!-- SHARED: competitive context -->
+<section class="band">
+  <div class="wrap">
+    <h3>Конкурентное поле</h3>
+    <div class="comp">
+      <div class="cbox main rev">
+        <h4>Somon.tj <span class="tagx">главный конкурент</span></h4>
+        <p>Лидер объёма (~30 000 б/у), общий маркетплейс с трафиком со всех категорий. С ним не воюем за число объявлений — заходим в нишу «новые / электро / лизинг».</p>
+      </div>
+      <div class="cbox solo rev">
+        <h4>Autoprom.tj <span class="tagx">без команды</span></h4>
+        <p>Сильный продукт с хорошими идеями, но соцсети неактивны, последняя новость на сайте — 6 июня, проект держится на одном человеке. Опускаем в списке угроз, держим как источник идей.</p>
+      </div>
+    </div>
+    <div class="borrow rev"><b>Что перенимаем у рынка:</b> история штрафов и поломок по машине · официальные продавцы · калькулятор лизинга — и сразу с партнёрской интеграцией банков в соцсетях.</div>
+  </div>
+</section>
+
+<!-- ============ VIEW: 1 MONTH ============ -->
+<div class="view on" id="view-1m">
+<div class="view-title wrap">План на 1 месяц</div>
+
+<!-- variants -->
+<section class="sec" id="variants">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">01 / ВАРИАНТЫ</div>
+      <h2>Два варианта <span class="hi">на первый месяц</span></h2>
+      <p>Стоимость за месяц. Рекламный бюджет на таргет — отдельная строка, оплачивается клиентом.</p>
+    </div>
+    <div class="variants">
+      <div class="vcard a rev">
+        <div class="vlabel">вариант A</div>
+        <div class="vname">Старт</div>
+        <div class="price">10 000 <span>смн / мес</span></div>
+        <ul class="feats">
+          <li><b>6</b> Reels</li>
+          <li><b>4</b> публикации</li>
+          <li><b>15</b> сторис</li>
+          <li>Контент: обзоры новых/электро + польза</li>
+          <li>Базовый рост на органике</li>
+          <li>Лёгкий таргет (минимальный бюджет)</li>
+          <li>1 отчёт за месяц</li>
+        </ul>
+        <div class="adbudget">Рекламный бюджет: <b>от ~3 000–5 000 смн</b> (отдельно), минимальный</div>
+      </div>
+      <div class="vcard b rev">
+        <div class="badge">рекомендуем</div>
+        <div class="vlabel">вариант B</div>
+        <div class="vname">Рост</div>
+        <div class="price">18 000 <span>смн / мес</span></div>
+        <ul class="feats">
+          <li><b>8–10</b> Reels</li>
+          <li><b>6</b> публикаций</li>
+          <li><b>20</b> сторис</li>
+          <li class="star">Медийная страница: лицо проекта + ньюсдеск с пушами</li>
+          <li class="star">Промо калькулятора лизинга + коллаборация с Алиф/ДСити в соцсетях</li>
+          <li>Таргет: подписчики и установки раздельно, с оптимизацией</li>
+          <li>ASO, 2 отчёта за месяц</li>
+        </ul>
+        <div class="adbudget">Рекламный бюджет: <b>от ~12 000–20 000 смн</b> (отдельно)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- targeting -->
+<section class="sec" id="targeting">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">02 / ТАРГЕТ</div>
+      <h2>Запуск <span class="hi">таргетированной рекламы</span></h2>
+      <p>Отдельная услуга: наше ведение плюс рекламный бюджет, рассчитанный от средней стоимости пользователя. Бюджет откручивается на показы и оплачивается клиентом.</p>
+    </div>
+
+    <div class="pricerow rev">
+      <div class="pricetag">
+        <div class="pl">Наша услуга</div>
+        <div class="pv">6 000 смн</div>
+        <div class="ps">настройка · креативы · ведение · оптимизация · отчётность</div>
+      </div>
+      <div class="pricetag hi">
+        <div class="pl">Средняя стоимость пользователя</div>
+        <div class="pv">≈ 6 смн</div>
+        <div class="ps">установка приложения через Meta · ≈ $0,65 при курсе ~9,3 смн/$ · диапазон 5–8 смн</div>
+      </div>
+    </div>
+
+    <div class="chart rev" style="margin-top:18px">
+      <div class="ct">Рекламный бюджет от цели по установкам · 6 смн × установка</div>
+      <div class="btab">
+        <div class="brow bhead"><span>Цель установок / мес</span><span>Бюджет</span></div>
+        <div class="brow"><span>500</span><span>3 000 смн</span></div>
+        <div class="brow"><span>1 000</span><span>6 000 смн</span></div>
+        <div class="brow hi"><span>1 500 — рекомендуем старт</span><span>9 000 смн</span></div>
+        <div class="brow"><span>2 000</span><span>12 000 смн</span></div>
+      </div>
+      <div class="note">Стоимость пользователя — планируемая. Калибруется тестовой кампанией первой недели и часто выходит ниже.</div>
+    </div>
+
+    <div class="borrow rev"><b>Итого таргет в первый месяц:</b> 6 000 (наша услуга) + 9 000 (рекомендованный бюджет ≈ 1 500 установок) = <b>15 000 смн</b>. Стоимость подписчика в Instagram ниже (~1,5–3 смн), заявки на лизинг — дороже (~30–60 смн): структуру кампаний и распределение бюджета фиксируем под цель.</div>
+
+    <div class="calc rev">
+      <div class="calc-head">Калькулятор: бюджет → результат под цель</div>
+      <div class="calc-obj">
+        <button class="obj on" data-obj="foll">Подписчики Instagram</button>
+        <button class="obj" data-obj="inst">Пользователи приложения</button>
+        <button class="obj" data-obj="lease">Автолизинг</button>
+      </div>
+      <div class="calc-row"><span>Рекламный бюджет в месяц</span><span class="calc-val" id="calcBudget">9 000 смн</span></div>
+      <input type="range" id="calcRange" min="2000" max="30000" step="500" value="9000" aria-label="Рекламный бюджет">
+      <div class="calc-ticks"><span>2 000 смн</span><span>30 000 смн</span></div>
+      <div class="calc-out">
+        <div class="calc-result">
+          <div class="cr-num" id="calcCount">≈ 4 500</div>
+          <div class="cr-lbl" id="calcUnit">подписчиков</div>
+          <div class="cr-range" id="calcRangeTxt">диапазон 3 000–6 000</div>
+        </div>
+        <div class="calc-breakdown">
+          <div class="cb-row"><span>Стоимость за <span id="cbUnitWord">подписчика</span></span><span id="cbCPU">~2 смн</span></div>
+          <div class="cb-row"><span>Рекламный бюджет</span><span id="cbBudget">9 000 смн</span></div>
+          <div class="cb-row"><span>Наша услуга</span><span>6 000 смн</span></div>
+          <div class="cb-row total"><span>Итого под ключ</span><span id="cbTotal">15 000 смн</span></div>
+        </div>
+      </div>
+      <div class="calc-note">Оценка для планирования. Точная стоимость единицы калибруется тестовой кампанией первой недели.</div>
+    </div>
+  </div>
+</section>
+
+<!-- scenarios month 1 -->
+<section class="sec" id="scen1">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">03 / СЦЕНАРИИ</div>
+      <h2>Два реалистичных <span class="hi">исхода месяца</span></h2>
+      <p>Честные ориентиры, не обещания. Финальные цели фиксируем после замера текущей базы (подписчики, установки, активные).</p>
+    </div>
+    <div class="scen">
+      <div class="sbox a rev">
+        <div class="stop"><span class="stag">сценарий A · Старт</span></div>
+        <h4>Осторожное присутствие</h4>
+        <p>Подписчики: <b>+400–900</b>. Установки: <b>+150–400</b>. Охваты ограничены органикой, заявок на лизинг почти нет.</p>
+        <p>Контент выходит, но без лица и без пушей нет ежедневного возврата. Это «мы есть», а не «мы растём».</p>
+        <div class="verdict"><b>Потолок низкий.</b> Подходит, чтобы аккуратно протестировать формат с минимальным риском.</div>
+      </div>
+      <div class="sbox b rev">
+        <div class="stop"><span class="stag">сценарий B · Рост</span></div>
+        <h4>Заметный рост и первые заявки</h4>
+        <p>Подписчики: <b>+1 500–3 500</b>. Установки: <b>+800–2 000</b>. Лицо проекта запущено, ньюсдеск даёт ежедневные пуши и возвраты.</p>
+        <p>Калькулятор лизинга и коллаб с банками приносят первые заявки — то есть бизнес-результат, а не только охваты.</p>
+        <div class="verdict"><b>Потолок выше</b> и скорость кратно больше — за счёт лица, таргета и партнёрств.</div>
+      </div>
+    </div>
+
+    <div class="chart rev">
+      <div class="ct">Прогноз на конец 1 месяца · A против B</div>
+      <div class="metric">
+        <div class="mlabel">Новые подписчики Instagram</div>
+        <div class="grp"><div class="who">A · Старт</div><div class="gtrack"><div class="gfill fa" data-w="19">≈ 650</div></div></div>
+        <div class="grp"><div class="who">B · Рост</div><div class="gtrack"><div class="gfill fb" data-w="71">≈ 2 500</div></div></div>
+      </div>
+      <div class="metric">
+        <div class="mlabel">Установки приложения</div>
+        <div class="grp"><div class="who">A · Старт</div><div class="gtrack"><div class="gfill fa" data-w="14">≈ 275</div></div></div>
+        <div class="grp"><div class="who">B · Рост</div><div class="gtrack"><div class="gfill fb" data-w="70">≈ 1 400</div></div></div>
+      </div>
+      <div class="note">Показаны середины диапазонов. Шкала единая для сравнения. Ориентир, уточняется после аудита.</div>
+    </div>
+  </div>
+</section>
+
+<!-- media page -->
+<section class="sec" id="media">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">04 / МЕДИЙНАЯ СТРАНИЦА</div>
+      <h2>Почему вариант «Рост» <span class="hi">выигрывает</span></h2>
+      <p>Медийная страница — отдельный блок, который даёт MBT лицо и пульс. Именно он создаёт ежедневный возврат — вместо слабого бонуса на кошелёк.</p>
+    </div>
+    <div class="media">
+      <div class="mcard rev">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h4>Лицо проекта</h4>
+        <p>Один узнаваемый ведущий во всех рилсах — обзоры, новости, разборы лизинга. За человеком следят, за логотипом нет. Со временем становится «тем самым экспертом по новым и электромобилям».</p>
+      </div>
+      <div class="mcard rev">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></div>
+        <h4>Новостная колонка</h4>
+        <p>Короткие авто-новости: приходы моделей, изменения растаможки, условия лизинга, ПДД/штрафы. Публикуются в Instagram, дублируются на сайт и уходят в приложение пушами — это и есть движок ежедневного возврата.</p>
+        <div class="flow"><span>Instagram</span><span class="ar">→</span><span>Сайт</span><span class="ar">→</span><span>Push в приложение</span></div>
+      </div>
+    </div>
+    <div class="borrow rev"><b>Про бонус:</b> 10 смн при регистрации оставляем как тихую механику и переупаковываем в мгновенную пользу («первое продвижение объявления за наш счёт»). Как «заработок» он не работает — до 1000 смн при +1/день уходит почти три года. Двигатель удержания — пуши и утилиты, а не бонус.</div>
+  </div>
+</section>
+
+<!-- product ideas -->
+<section class="sec" id="ideas">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">05 / ИДЕИ В ПРОДУКТ</div>
+      <h2>Что усилит <span class="hi">воронку</span></h2>
+      <p>Идеи, проверенные рынком, которые мы рекомендуем и обыгрываем в контенте.</p>
+    </div>
+    <div class="ideas">
+      <div class="idea rev"><div class="k">конверсия</div><h4>Калькулятор лизинга</h4><p>Живой расчёт платежа Алиф/ДСити в карточке + кнопка «подать заявку». В соцсетях — совместные рилсы с банками. И польза, и лид для партнёра.</p></div>
+      <div class="idea rev"><div class="k">доверие</div><h4>Официальные продавцы</h4><p>Витрины проверенных дилеров и продавцов — премиальный инвентарь и защита от обмана как сообщение бренда.</p></div>
+      <div class="idea rev"><div class="k">удержание</div><h4>История штрафов и поломок</h4><p>Проверка машины перед покупкой и сервис для владельца — повод заходить регулярно, а не раз в жизни.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ VIEW: 3 MONTHS ============ -->
+<div class="view" id="view-3m">
+<div class="view-title wrap">План на 3 месяца</div>
+
+<section class="sec" id="logic3">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">06 / ЛОГИКА</div>
+      <h2>Месяц 1 — запуск. <span class="hi">Месяцы 2–3 — усиление</span></h2>
+      <p>Трёхмесячный горизонт — это не «то же самое ×3», а накопительный эффект: контент-машина, лицо проекта и пуши набирают узнаваемость, таргет оптимизируется, появляется органический хвост установок от ASO.</p>
+    </div>
+
+    <div class="miles">
+      <div class="mile rev"><div class="mw">Месяц 1</div><ul><li>Запуск, позиционирование, медиастраница</li><li>Лицо проекта в эфире</li><li>Первые заявки на лизинг</li></ul></div>
+      <div class="mile rev"><div class="mw">Месяц 2</div><ul><li>Серия обзоров новых/электро</li><li>Коллаборации с банками масштабируются</li><li>Оптимизация таргета по стоимости установки</li></ul></div>
+      <div class="mile rev"><div class="mw">Месяц 3</div><ul><li>Узнаваемое лицо, привычка к пушам</li><li>ASO даёт органические установки</li><li>Стабильный поток заявок на лизинг</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="scen3">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="sec-num">07 / СЦЕНАРИИ ЗА 3 МЕСЯЦА</div>
+      <h2>Накопительный <span class="hi">результат</span></h2>
+      <p>Те же два трека, но за три месяца разрыв между ними становится принципиальным.</p>
+    </div>
+    <div class="scen">
+      <div class="sbox a rev">
+        <div class="stop"><span class="stag">сценарий A · Старт ×3</span></div>
+        <h4>Тихое присутствие</h4>
+        <p>Подписчики суммарно: <b>+1 500–3 000</b>. Установки: <b>+500–1 200</b>. Заявок на лизинг — единицы.</p>
+        <p>Без лица и пушей рост упирается в потолок органики уже ко 2-му месяцу. Высок риск стагнации.</p>
+        <div class="verdict"><b>Итог:</b> бренд присутствует, но не набирает массу. Деньги уходят на «поддержание», а не на рост.</div>
+      </div>
+      <div class="sbox b rev">
+        <div class="stop"><span class="stag">сценарий B · Рост ×3</span></div>
+        <h4>Заметный игрок ниши</h4>
+        <p>Подписчики суммарно: <b>+6 000–12 000</b>. Установки: <b>+4 000–9 000</b>. Поток заявок на лизинг отлажен.</p>
+        <p>Лицо проекта узнаваемо, ньюсдеск держит ежедневный возврат, ASO и партнёрства с банками дают накопительный хвост.</p>
+        <div class="verdict"><b>Итог:</b> MBT закрепляется как «авто-приложение для новых машин в лизинг» — защищаемая позиция.</div>
+      </div>
+    </div>
+
+    <div class="chart rev">
+      <div class="ct">Накопительный прогноз за 3 месяца · A против B</div>
+      <div class="metric">
+        <div class="mlabel">Новые подписчики Instagram (суммарно)</div>
+        <div class="grp"><div class="who">A · Старт</div><div class="gtrack"><div class="gfill fa" data-w="19">≈ 2 250</div></div></div>
+        <div class="grp"><div class="who">B · Рост</div><div class="gtrack"><div class="gfill fb" data-w="75">≈ 9 000</div></div></div>
+      </div>
+      <div class="metric">
+        <div class="mlabel">Установки приложения (суммарно)</div>
+        <div class="grp"><div class="who">A · Старт</div><div class="gtrack"><div class="gfill fa" data-w="10">≈ 850</div></div></div>
+        <div class="grp"><div class="who">B · Рост</div><div class="gtrack"><div class="gfill fb" data-w="72">≈ 6 500</div></div></div>
+      </div>
+      <div class="note">Середины диапазонов, единая шкала. Ориентир, уточняется после аудита базы.</div>
+    </div>
+
+    <div class="pricerow rev">
+      <div class="pricetag">
+        <div class="pl">Вариант A · 3 месяца</div>
+        <div class="pv">30 000 смн</div>
+        <div class="ps">10 000 × 3 · рекламный бюджет отдельно</div>
+      </div>
+      <div class="pricetag hi">
+        <div class="pl">Вариант B · 3 месяца</div>
+        <div class="pv">54 000 смн</div>
+        <div class="ps">18 000 × 3 · рекламный бюджет отдельно · при оплате за период — скидка обсуждается</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Рекомендуем стартовать с варианта <span style="color:var(--cyan)">«Рост»</span></h2>
+    <p>Он закрывает медийную страницу, таргет и партнёрства с банками — и в цифрах разрыв с «Стартом» виден уже на первом месяце.</p>
+    <a class="btn" href="#variants" onclick="showView('1m')">Вернуться к вариантам</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>MBT.TJ · Коммерческое предложение · SMM-запуск · срок действия 30 дней · для сохранения в PDF: Ctrl/Cmd + P → «Сохранить как PDF»</p>
+  </div>
+</footer>
+
+<script>
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce) document.body.classList.add('no-motion');
+
+function showView(v){
+  document.getElementById('view-1m').classList.toggle('on', v==='1m');
+  document.getElementById('view-3m').classList.toggle('on', v==='3m');
+  document.getElementById('t1').classList.toggle('on', v==='1m');
+  document.getElementById('t3').classList.toggle('on', v==='3m');
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  setTimeout(armCharts, 60);
+}
+
+const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+function armCharts(){
+  document.querySelectorAll('.view.on .gfill').forEach(f=>{ f.style.width=''; void f.offsetWidth; f.style.width=f.dataset.w+'%'; });
+}
+const cio = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.gfill').forEach(f=>f.style.width=f.dataset.w+'%');cio.unobserve(e.target);}})},{threshold:.25});
+document.querySelectorAll('.chart').forEach(c=>cio.observe(c));
+
+/* lead calculator */
+const CALC={
+  foll:{cpu:2,min:1.5,max:3,unit:'подписчиков',word:'подписчика'},
+  inst:{cpu:6,min:5,max:8,unit:'установок приложения',word:'установку'},
+  lease:{cpu:45,min:30,max:60,unit:'заявок на лизинг',word:'заявку'}
+};
+let calcObj='foll';
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const nice=n=>{n=Math.max(0,n);if(n>=1000)return Math.round(n/50)*50;if(n>=100)return Math.round(n/10)*10;return Math.round(n);};
+function renderCalc(){
+  const c=CALC[calcObj], r=document.getElementById('calcRange');
+  if(!r) return;
+  const b=+r.value, MIN=+r.min, MAX=+r.max;
+  const pct=((b-MIN)/(MAX-MIN))*100;
+  r.style.background='linear-gradient(90deg,var(--cyan) '+pct+'%,var(--line2) '+pct+'%)';
+  document.getElementById('calcBudget').textContent=fmt(b)+' смн';
+  document.getElementById('calcCount').textContent='≈ '+fmt(nice(b/c.cpu));
+  document.getElementById('calcUnit').textContent=c.unit;
+  document.getElementById('calcRangeTxt').textContent='диапазон '+fmt(nice(b/c.max))+'–'+fmt(nice(b/c.min));
+  document.getElementById('cbUnitWord').textContent=c.word;
+  document.getElementById('cbCPU').textContent='~'+String(c.cpu).replace('.',',')+' смн';
+  document.getElementById('cbBudget').textContent=fmt(b)+' смн';
+  document.getElementById('cbTotal').textContent=fmt(b+6000)+' смн';
+}
+document.querySelectorAll('.obj').forEach(o=>o.addEventListener('click',()=>{
+  document.querySelectorAll('.obj').forEach(x=>x.classList.remove('on'));
+  o.classList.add('on');calcObj=o.dataset.obj;renderCalc();
+}));
+(function(){const r=document.getElementById('calcRange');if(r){r.addEventListener('input',renderCalc);renderCalc();}})();
+</script>
+</body>
+</html>
